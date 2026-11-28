@@ -1,0 +1,45 @@
+# Simulation and waveform outputs
+*.vcd
+*.vpd
+*.fsdb
+*.shm
+*.wlf
+*.log
+*.jou
+*.str
+
+# Cadence Xcelium
+xcelium.d/
+INCA_libs/
+*.key
+
+# Questa / ModelSim
+work/
+transcript
+vsim.wlf
+
+# Vivado generated files
+.Xil/
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.jou
+*.str
+*.bit
+*.ltx
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/

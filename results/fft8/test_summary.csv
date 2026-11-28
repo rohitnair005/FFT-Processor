@@ -1,0 +1,9 @@
+Test,Result,Frames_or_Recovery_Frames,Description
+IMPULSE,PASS,2,Directed impulse input
+DC,PASS,2,Directed DC input
+SINGLE_TONE,PASS,2,Directed single-tone input
+COMPLEX_TONE,PASS,2,Directed complex-tone input
+RANDOM,PASS,2,Random input sequence
+MULTI_FRAME,PASS,4,Four-frame DC streaming test
+BACKPRESSURE,PASS,2,Random input with output backpressure
+RESET_INIT,PASS,1,"Reset during incomplete frame, reinitialization, and one-frame DC recovery"

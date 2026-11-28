@@ -1,0 +1,24 @@
+FFT-8 Coverage Summary
+======================
+
+Configuration:
+- FFT_SIZE = 8
+- Number of stages = 3
+- DATA_WIDTH = 16
+- OUTPUT_WIDTH = 19
+
+Scenarios reported as passing:
+- IMPULSE
+- DC
+- SINGLE_TONE
+- COMPLEX_TONE
+- RANDOM
+- MULTI_FRAME
+- BACKPRESSURE
+- RESET_INIT
+
+Numeric coverage:
+Not reported in this file. The individual FFT-8 coverage percentages are not present in the currently available evidence, so no percentages have been estimated.
+
+Note:
+The testbench includes coverage for input data, frame behavior, output data, protocol activity, and scenario selection. Add the numeric coverage summary exported from the corresponding FFT-8 Xcelium coverage runs when available. Do not substitute the FFT-16 random-test coverage numbers.
