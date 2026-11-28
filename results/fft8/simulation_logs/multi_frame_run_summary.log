@@ -1,0 +1,9 @@
+Curated FFT-8 test result summary
+Test: MULTI_FRAME
+Configuration: FFT_SIZE=8, DATA_WIDTH=16, OUTPUT_WIDTH=19
+Result: PASS
+Frames: 4 frames
+
+Four-frame DC streaming test reported PASS.
+
+Provenance: This is a concise summary of the reported result, not the original raw Xcelium simulator transcript. Add the original run log here if available.

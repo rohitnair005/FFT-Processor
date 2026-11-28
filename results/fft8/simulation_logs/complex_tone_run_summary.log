@@ -1,0 +1,9 @@
+Curated FFT-8 test result summary
+Test: COMPLEX_TONE
+Configuration: FFT_SIZE=8, DATA_WIDTH=16, OUTPUT_WIDTH=19
+Result: PASS
+Frames: 2 frames
+
+Directed complex-tone input test reported PASS.
+
+Provenance: This is a concise summary of the reported result, not the original raw Xcelium simulator transcript. Add the original run log here if available.

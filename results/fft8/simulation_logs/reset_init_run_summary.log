@@ -1,0 +1,9 @@
+Curated FFT-8 test result summary
+Test: RESET_INIT
+Configuration: FFT_SIZE=8, DATA_WIDTH=16, OUTPUT_WIDTH=19
+Result: PASS
+Frames: 1 recovery frame
+
+Three samples of an incomplete frame were sent; reset was asserted, the FFT was reinitialized, and a fresh DC recovery frame was checked. Test reported PASS.
+
+Provenance: This is a concise summary of the reported result, not the original raw Xcelium simulator transcript. Add the original run log here if available.

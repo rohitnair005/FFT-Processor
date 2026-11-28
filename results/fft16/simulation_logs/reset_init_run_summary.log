@@ -1,0 +1,26 @@
+Test: RESET_INIT
+Result: PASS (UVM report summary: 0 warnings, 0 errors, 0 fatals)
+Description: Reset during incomplete frame, reinitialization, and recovery frame
+
+Scoreboard:
+- Completed input frames: 1
+- Completed output frames: 1
+- Completed output samples: 8
+- Observed outputs per completed frame: 8.0
+
+UVM report counts:
+- INFO: 80
+- WARNING: 0
+- ERROR: 0
+- FATAL: 0
+
+Coverage summary (per this individual run):
+- Input data: 45.33%
+- Frame: 83.33%
+- Output data: 22.67%
+- Protocol: 87.50%
+- Scenario: 11.11%
+
+Provenance:
+Curated from the uploaded Cadence Xcelium transcript for RESET_INIT.
+This file is a concise result summary, not the original raw simulator transcript.

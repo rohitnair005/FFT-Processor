@@ -1,0 +1,26 @@
+Test: COMPLEX_TONE
+Result: PASS (UVM report summary: 0 warnings, 0 errors, 0 fatals)
+Description: Directed complex-tone input
+
+Scoreboard:
+- Completed input frames: 2
+- Completed output frames: 2
+- Completed output samples: 16
+- Observed outputs per completed frame: 8.0
+
+UVM report counts:
+- INFO: 97
+- WARNING: 0
+- ERROR: 0
+- FATAL: 0
+
+Coverage summary (per this individual run):
+- Input data: 52.00%
+- Frame: 83.33%
+- Output data: 22.67%
+- Protocol: 87.50%
+- Scenario: 11.11%
+
+Provenance:
+Curated from the uploaded Cadence Xcelium transcript for COMPLEX_TONE.
+This file is a concise result summary, not the original raw simulator transcript.
