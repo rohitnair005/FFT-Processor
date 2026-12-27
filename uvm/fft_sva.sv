@@ -3,8 +3,8 @@
 `define FFT_SVA_SV
 
 module fft_sva #(
-    parameter int DATA_WIDTH = 16,
-    parameter int OUTPUT_WIDTH = 19
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH
 )(
     input logic clk,
     input logic reset_n,

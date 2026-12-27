@@ -10,9 +10,9 @@
 // ============================================================
 
 class fft_sequence #(
-    parameter int FFT_SIZE = 16,
-    parameter int DATA_WIDTH = 16,
-    parameter int OUTPUT_WIDTH = DATA_WIDTH + $clog2(FFT_SIZE)
+    parameter int FFT_SIZE     = fft_params_pkg::FFT_SIZE,
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH
 ) extends uvm_sequence #(fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH));
 
     `uvm_object_param_utils(
@@ -58,9 +58,9 @@ endclass
 // ============================================================
 
 class fft_directed_sequence #(
-    parameter int FFT_SIZE = 8,
-    parameter int DATA_WIDTH = 16,
-    parameter int OUTPUT_WIDTH = DATA_WIDTH + $clog2(FFT_SIZE)
+    parameter int FFT_SIZE     = fft_params_pkg::FFT_SIZE,
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH
 ) extends uvm_sequence #(fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH));
 
     `uvm_object_param_utils(
@@ -229,7 +229,7 @@ endclass
 // ============================================================
 
 class fft_partial_frame_sequence extends
-    uvm_sequence #(fft_transaction #(16, 19));
+    uvm_sequence #(fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH));
 
     `uvm_object_utils(fft_partial_frame_sequence)
 
@@ -239,12 +239,12 @@ class fft_partial_frame_sequence extends
 
     task body();
 
-        fft_transaction #(16, 19) tx;
+        fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH) tx;
 
-        // Send exactly three samples of an 8-point FFT frame
+        // Send exactly three samples of an FFT frame
         for (int i = 0; i < 3; i++) begin
 
-            tx = fft_transaction #(16, 19)::type_id::create(
+            tx = fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                 $sformatf("partial_tx_%0d", i)
             );
 

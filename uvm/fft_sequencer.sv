@@ -3,7 +3,7 @@
 
 `include "uvm_macros.svh"
 
-class fft_sequencer extends uvm_sequencer #(fft_transaction #(16,19));
+class fft_sequencer extends uvm_sequencer #(fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH));
 
     `uvm_component_utils(fft_sequencer)
 

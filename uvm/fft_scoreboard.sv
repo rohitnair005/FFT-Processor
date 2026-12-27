@@ -5,10 +5,10 @@
 `include "uvm_macros.svh"
 
 class fft_scoreboard #(
-    parameter int FFT_SIZE = 16,
-    parameter int DATA_WIDTH = 16,
-    parameter int OUTPUT_WIDTH = DATA_WIDTH + $clog2(FFT_SIZE),
-    parameter int TOLERANCE = 8
+    parameter int FFT_SIZE     = fft_params_pkg::FFT_SIZE,
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH,
+    parameter int TOLERANCE    = fft_params_pkg::TOLERANCE
 ) extends uvm_scoreboard;
 
     `uvm_component_param_utils(

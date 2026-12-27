@@ -1,26 +1,35 @@
 Test: BACKPRESSURE
-Result: PASS (UVM report summary: 0 warnings, 0 errors, 0 fatals)
-Description: Random input with output backpressure
+Result: PASS (UVM report summary: 0 warnings, 0 errors, 0 fatals; 0 SVA/FRAME_ERROR)
+Description: Random input with output backpressure (+FFT_BACKPRESSURE)
 
-Scoreboard:
+Configuration (single-sourced from uvm/fft_params_pkg.sv):
+- FFT_SIZE: 16
+- NUM_STAGES: 4
+- DATA_WIDTH: 16
+- TWIDDLE_WIDTH: 16
+- GUARD_BITS: 1
+- OUTPUT_WIDTH: 21
+- TOLERANCE: 16
+
+Scoreboard (seed 1):
+- Total input samples: 47
 - Completed input frames: 2
 - Completed output frames: 2
-- Completed output samples: 16
-- Observed outputs per completed frame: 8.0
+- Completed output samples: 32
+- Observed outputs per completed frame: 16.0
+- Reset count: 1
+- FFT_MATCH / FFT_MISMATCH: 32 / 0
+- Max |Err| (Re, Im): <= 10 LSBs (seed 1)
 
-UVM report counts:
-- INFO: 97
+UVM report counts (seed 1):
+- INFO: 177
 - WARNING: 0
 - ERROR: 0
 - FATAL: 0
 
-Coverage summary (per this individual run):
-- Input data: 32.00%
-- Frame: 83.33%
-- Output data: 32.00%
-- Protocol: 87.50%
-- Scenario: 11.11%
+Additional backpressure stress run:
+- BACKPRESSURE +FFT_BACKPRESSURE -svseed 42: PASS | 32/0 match/mismatch | max |Err|=(7, 7) | INFO=177 WARN=0 ERR=0 FATAL=0
 
 Provenance:
-Curated from the uploaded Cadence Xcelium transcript for BACKPRESSURE.
-This file is a concise result summary, not the original raw simulator transcript.
+Curated from the 2026-12-27 Cadence Xcelium 25.03-s001 run on EDA Playground
+(https://edaplayground.com/x/Wpnu).

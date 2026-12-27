@@ -4,13 +4,13 @@
 
 `include "uvm_macros.svh"
 
-class fft_driver extends uvm_driver #(fft_transaction #(16,19));
+class fft_driver extends uvm_driver #(fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH));
 
     `uvm_component_utils(fft_driver)
 
-    typedef fft_transaction #(16,19) transaction_t;
+    typedef fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH) transaction_t;
 
-    virtual fft_if #(16,19) vif;
+    virtual fft_if #(DATA_WIDTH, OUTPUT_WIDTH) vif;
 
     transaction_t tx;
 
@@ -30,7 +30,7 @@ class fft_driver extends uvm_driver #(fft_transaction #(16,19));
 
         super.build_phase(phase);
 
-        if (!uvm_config_db #(virtual fft_if #(16,19))::get(
+        if (!uvm_config_db #(virtual fft_if #(DATA_WIDTH, OUTPUT_WIDTH))::get(
                 this, "", "vif", vif))
 
             `uvm_fatal("GET_FAIL",

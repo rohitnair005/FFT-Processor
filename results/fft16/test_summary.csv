@@ -1,10 +1,15 @@
-Test,Result,Frames_or_Recovery_Frames,Description,Completed_Input_Frames,Completed_Output_Frames,Completed_Output_Samples,UVM_Warnings,UVM_Errors,UVM_Fatals
-IMPULSE,PASS,2,Directed impulse input,2,2,16,0,0,0
-DC,PASS,2,Directed DC input,2,2,16,0,0,0
-SINGLE_TONE,PASS,2,Directed single-tone input,2,2,16,0,0,0
-COMPLEX_TONE,PASS,2,Directed complex-tone input,2,2,16,0,0,0
-ZERO,PASS,2,All-zero input,2,2,16,0,0,0
-RANDOM,PASS,2,Random input sequence,2,2,16,0,0,0
-MULTI_FRAME,PASS,4,Four-frame streaming test,4,4,32,0,0,0
-BACKPRESSURE,PASS,2,Random input with output backpressure,2,2,16,0,0,0
-RESET_INIT,PASS,1 recovery,"Reset during incomplete frame, reinitialization, and recovery frame",1,1,8,0,0,0
+Test,Seed,Result,Frames_or_Recovery_Frames,Description,Total_Input_Samples,Completed_Input_Frames,Completed_Output_Frames,Completed_Output_Samples,Outputs_Per_Frame,Reset_Count,Max_Abs_Err_Real,Max_Abs_Err_Imag,UVM_Info,UVM_Warnings,UVM_Errors,UVM_Fatals
+IMPULSE,1,PASS,2,Directed impulse input,47,2,2,32,16.0,1,0,0,177,0,0,0
+DC,1,PASS,2,Directed DC input,47,2,2,32,16.0,1,0,0,177,0,0,0
+SINGLE_TONE,1,PASS,2,Directed single-tone input,47,2,2,32,16.0,1,1,0,177,0,0,0
+COMPLEX_TONE,1,PASS,2,Directed complex-tone input,47,2,2,32,16.0,1,0,0,177,0,0,0
+ZERO,1,PASS,2,All-zero input,47,2,2,32,16.0,1,0,0,177,0,0,0
+RANDOM,1,PASS,2,Random input sequence,47,2,2,32,16.0,1,10,6,177,0,0,0
+MULTI_FRAME,1,PASS,4,Four-frame streaming test,79,4,4,64,16.0,1,0,0,309,0,0,0
+BACKPRESSURE,1,PASS,2,Random input with output backpressure (+FFT_BACKPRESSURE),47,2,2,32,16.0,1,<=10,<=10,177,0,0,0
+RESET_INIT,1,PASS,1 recovery,"Reset during incomplete frame, reinitialization, and recovery frame",34,1,1,16,16.0,2,0,0,128,0,0,0
+RANDOM,2,PASS,2,Random input sequence (-svseed 2),47,2,2,32,16.0,1,6,9,177,0,0,0
+RANDOM,3,PASS,2,Random input sequence (-svseed 3),47,2,2,32,16.0,1,10,7,177,0,0,0
+RANDOM,42,PASS,2,Random input sequence (-svseed 42),47,2,2,32,16.0,1,7,7,177,0,0,0
+RANDOM,123,PASS,2,Random input sequence (-svseed 123),47,2,2,32,16.0,1,7,11,177,0,0,0
+BACKPRESSURE,42,PASS,2,Random input with output backpressure (+FFT_BACKPRESSURE -svseed 42),47,2,2,32,16.0,1,7,7,177,0,0,0

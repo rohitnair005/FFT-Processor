@@ -5,13 +5,13 @@
 `include "uvm_macros.svh"
 
 class fft_random_sequence extends
-    uvm_sequence #(fft_transaction #(16,19));
+    uvm_sequence #(fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH));
 
     `uvm_object_utils(fft_random_sequence)
 
-    localparam int FFT_SIZE = 8;
+    localparam int FFT_SIZE = fft_params_pkg::FFT_SIZE;
 
-    typedef fft_transaction #(16,19) transaction_t;
+    typedef fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH) transaction_t;
 
     transaction_t tx;
 

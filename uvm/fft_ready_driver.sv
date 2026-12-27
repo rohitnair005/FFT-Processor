@@ -8,7 +8,7 @@ class fft_ready_driver extends uvm_component;
 
     `uvm_component_utils(fft_ready_driver)
 
-    virtual fft_if #(16,19) vif;
+    virtual fft_if #(DATA_WIDTH, OUTPUT_WIDTH) vif;
 
     bit backpressure_enable;
 
@@ -21,7 +21,7 @@ class fft_ready_driver extends uvm_component;
 
         super.build_phase(phase);
 
-        if (!uvm_config_db #(virtual fft_if #(16,19))::get(
+        if (!uvm_config_db #(virtual fft_if #(DATA_WIDTH, OUTPUT_WIDTH))::get(
             this, "", "vif", vif
         ))
             `uvm_fatal("GET_FAIL", "Retrieving interface failed")

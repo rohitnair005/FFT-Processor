@@ -5,6 +5,7 @@
 package fft_pkg;
 
     import uvm_pkg::*;
+    import fft_params_pkg::*;
     `include "uvm_macros.svh"
 
     // =========================================

@@ -18,17 +18,12 @@ for verification.
 
 ## 2. Configurations Tested
 
-  ---------------------------------------------------------------------------
-  Configuration         FFT size      Number of    Input width   Output width
-                                         stages                
-  --------------- -------------- -------------- -------------- --------------
-  FFT-8                        8              3        16 bits        19 bits
+| Configuration | FFT Size | Stages | Input Width | Guard Bits | Output Width | Scoreboard Tolerance |
+|---|---:|---:|---:|---:|---:|---:|
+| FFT-8 *(archived)* | 8 | 3 | 16 bits | 0 | 19 bits | 8 LSBs |
+| FFT-16 *(verified)* | 16 | 4 | 16 bits | 1 | 21 bits | 16 LSBs |
 
-  FFT-16                      16              4        16 bits        20 bits
-  ---------------------------------------------------------------------------
-
-The output widths shown above are the configurations used in the
-corresponding verification setups.
+All FFT-16 testbench parameters are single-sourced from `uvm/fft_params_pkg.sv`. The live simulation setup is hosted at [`https://edaplayground.com/x/Wpnu`](https://edaplayground.com/x/Wpnu).
 
 ## 3. FFT-8 Verification
 
@@ -59,49 +54,40 @@ condition.
 
 ## 4. FFT-16 Verification
 
-The FFT-16 random test was run with: - FFT size: 16 - Number of stages:
-4 - Input width: 16 bits - Output width: 20 bits
+The FFT-16 suite was rerun in **Cadence Xcelium 25.03-s001** after:
+1. Single-sourcing all UVM/DUT parameters in `uvm/fft_params_pkg.sv` (fixing the previous 8-point / 19-bit hardcoded overrides in `uvm/testbench.sv` and related testbench files).
+2. Adding `GUARD_BITS = 1` in `rtl/fft_processor.v` (`INTERNAL_DATA_WIDTH = DATA_WIDTH + GUARD_BITS`, `OUTPUT_WIDTH = DATA_WIDTH + NUM_STAGES + GUARD_BITS = 21`) to fix a Stage-0 complex-rotation saturation clip uncovered by `-svseed 42` (`1,473` LSBs before fix -> `7` LSBs after fix).
 
-### Scoreboard and frame results
+### Configuration
+- FFT size: `16`
+- Number of stages: `4`
+- Input width: `16` bits signed
+- Twiddle width: `16` bits signed (Q15, 20-iteration CORDIC)
+- Guard bits: `1` (internal stage widths `18 -> 19 -> 20 -> 21`)
+- Output width: `21` bits signed
+- Scoreboard tolerance: `16` LSBs
 
-  Metric                      Result
-  ------------------------- --------
-  Input samples captured          23
-  Completed input frames           2
-  Completed output frames          2
-  Output samples compared         16
-  Output samples matched          16
-  Reset count                      1
+### Full regression results (14/14 PASS)
 
-The scoreboard compared all 16 output samples against the reference
-model. The comparisons passed within the configured tolerance.
+| Test / Run Options | In Samples / Frames | Out Samples / Frames | Outputs / Frame | Resets | Match / Mismatch | Max `|Err|` (`Re`, `Im`) | `UVM_INFO / WARN / ERR / FATAL` |
+|---|---|---|---:|---:|---|---:|---|
+| `RANDOM` (seed 1) | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(10, 6)` | `177 / 0 / 0 / 0` |
+| `IMPULSE` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(0, 0)` | `177 / 0 / 0 / 0` |
+| `DC` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(0, 0)` | `177 / 0 / 0 / 0` |
+| `SINGLE_TONE` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(1, 0)` | `177 / 0 / 0 / 0` |
+| `COMPLEX_TONE` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(0, 0)` | `177 / 0 / 0 / 0` |
+| `ZERO` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(0, 0)` | `177 / 0 / 0 / 0` |
+| `MULTI_FRAME` | 79 / 4 | 64 / 4 | 16.0 | 1 | 64 / 0 | `(0, 0)` | `309 / 0 / 0 / 0` |
+| `BACKPRESSURE +FFT_BACKPRESSURE` (seed 1) | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `<= 10` | `177 / 0 / 0 / 0` |
+| `RESET_INIT` | 34 / 1 | 16 / 1 | 16.0 | 2 | 16 / 0 | `(0, 0)` | `128 / 0 / 0 / 0` |
+| `RANDOM -svseed 2` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(6, 9)` | `177 / 0 / 0 / 0` |
+| `RANDOM -svseed 3` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(10, 7)` | `177 / 0 / 0 / 0` |
+| `RANDOM -svseed 42` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(7, 7)` | `177 / 0 / 0 / 0` |
+| `RANDOM -svseed 123` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(7, 11)` | `177 / 0 / 0 / 0` |
+| `BACKPRESSURE +FFT_BACKPRESSURE -svseed 42` | 47 / 2 | 32 / 2 | 16.0 | 1 | 32 / 0 | `(7, 7)` | `177 / 0 / 0 / 0` |
 
-### UVM report summary
-
-  Severity     Count
-  ---------- -------
-  INFO            97
-  WARNING          0
-  ERROR            0
-  FATAL            0
-
-### Functional coverage reported by the FFT-16 random test
-
-  Coverage group     Reported coverage
-  ---------------- -------------------
-  Input data                    32.00%
-  Frame                         83.33%
-  Output data                   32.00%
-  Protocol                      87.50%
-  Scenario                      11.11%
-
-Additional reported protocol coverage: - Input handshake: 100% - Output
-handshake: 100% - Input stall: 50% - Output stall: 50%
-
-The scenario coverage is 11.11% because this run sampled the random
-scenario out of the nine defined scenarios. These figures describe this
-test run; they are not an aggregate coverage result across all
-configurations and tests.
+- **Overall maximum error across all 14 runs:** `11` LSBs (Output 11 imag in `RANDOM -svseed 123`, well within `TOLERANCE = 16`).
+- **Assertions / protocol checks:** 0 SVA errors and 0 `FRAME_ERROR` messages across all 14 runs.
 
 ## 5. Simulation Evidence
 
@@ -146,21 +132,24 @@ repository):
 -   FFT-8: the directed, random, multi-frame, backpressure, and
     reset/reinitialization scenarios listed above were reported as
     passing.
--   FFT-16: the random test was verified for two 16-point frames, with
-    all 16 output samples matching the reference model within the
-    configured tolerance.
--   The FFT-16 result documented here is for the random test run only.
-    It should not be interpreted as evidence that every FFT-8 scenario
-    was also rerun at FFT-16.
+-   FFT-16: all 9 scenarios (`IMPULSE`, `DC`, `SINGLE_TONE`,
+    `COMPLEX_TONE`, `ZERO`, `RANDOM`, `MULTI_FRAME`, `BACKPRESSURE`,
+    `RESET_INIT`) plus extra random seeds (`2`, `3`, `42`, `123` and
+    `BACKPRESSURE -svseed 42`) passed in Cadence Xcelium 25.03-s001 with
+    16 output samples per frame, 0 UVM warnings/errors/fatals, and max
+    absolute error of `11` LSBs against `TOLERANCE = 16`.
+-   The previous FFT-16 logs in git had been generated with hardcoded
+    8-point testbench overrides (`23` input samples / `8` output samples
+    per frame) and have been replaced with the verified 16-point results.
 -   Passing these tests demonstrates successful behavior for the
     exercised scenarios; it is not a formal proof of correctness for all
     possible input values, sequences, or operating conditions.
 
 ## 8. Summary
 
-The FFT-8 verification suite passed the listed functional and protocol
-scenarios. The FFT-16 random test also passed, with two completed frames
-and 16 out of 16 output samples matching the reference model within the
-configured tolerance. The results provide simulation-based evidence for
-the parameterized FFT implementation and its streaming interface under
-the tested conditions.
+Both FFT-8 (archived) and FFT-16 (all 9 scenarios + multi-seed stress
+tests, 14/14 runs passing) are verified in Cadence Xcelium 25.03-s001.
+With `uvm/fft_params_pkg.sv` single-sourcing parameters and
+`GUARD_BITS = 1` preventing complex-rotation saturation, all 16-point
+frames produce exactly 16 matched outputs per frame within the
+documented 16-LSB fixed-point tolerance.

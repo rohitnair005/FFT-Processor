@@ -12,7 +12,8 @@ module fft_processor #(
     parameter ADDR_WIDTH =
         (FFT_SIZE <= 2) ? 1 : $clog2(FFT_SIZE/2),
 
-    parameter OUTPUT_WIDTH = DATA_WIDTH + NUM_STAGES
+    parameter GUARD_BITS = 1,
+    parameter OUTPUT_WIDTH = DATA_WIDTH + NUM_STAGES + GUARD_BITS
 ) (
     input wire clk,
     input wire reset_n,
@@ -39,6 +40,7 @@ module fft_processor #(
 );
 
     localparam MAX_WIDTH = OUTPUT_WIDTH;
+    localparam INTERNAL_DATA_WIDTH = DATA_WIDTH + GUARD_BITS;
 
     // ------------------------------------------------
     // Twiddle initialization signals
@@ -193,10 +195,10 @@ module fft_processor #(
         for (s = 0; s < NUM_STAGES; s = s + 1) begin : FFT_STAGES
 
             localparam STAGE_INPUT_WIDTH =
-                DATA_WIDTH + s;
+                INTERNAL_DATA_WIDTH + s;
 
             localparam STAGE_OUTPUT_WIDTH =
-                DATA_WIDTH + s + 1;
+                INTERNAL_DATA_WIDTH + s + 1;
 
             wire signed [STAGE_OUTPUT_WIDTH-1:0]
                 stage_output_real;
@@ -239,7 +241,7 @@ module fft_processor #(
             sdf_dif_stage #(
                 .FFT_SIZE(FFT_SIZE),
                 .STAGE_INDEX(s),
-                .DATA_WIDTH(DATA_WIDTH),
+                .DATA_WIDTH(INTERNAL_DATA_WIDTH),
                 .TWIDDLE_WIDTH(TWIDDLE_WIDTH),
                 .INDEX_WIDTH(INDEX_WIDTH)
             ) stage_inst (

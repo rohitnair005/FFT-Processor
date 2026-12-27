@@ -41,7 +41,7 @@ class fft_main_test extends fft_base_test;
 
     `uvm_component_utils(fft_main_test)
 
-    localparam int FFT_SIZE = 8;
+    localparam int FFT_SIZE = fft_params_pkg::FFT_SIZE;
 
     string test_name;
 
@@ -52,11 +52,11 @@ class fft_main_test extends fft_base_test;
     int base_input_frames;
     int base_output_frames;
 
-    fft_sequence #(8,16,19) random_seq;
-    fft_directed_sequence #(8,16,19) directed_seq;
+    fft_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH) random_seq;
+    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH) directed_seq;
 
     fft_partial_frame_sequence partial_seq;
-    fft_directed_sequence #(8,16,19) recovery_seq;
+    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH) recovery_seq;
 
 
     function new(string name = "fft_main_test",
@@ -151,7 +151,7 @@ class fft_main_test extends fft_base_test;
 
 
         expected_frames  = 2;
-        expected_outputs = 16;
+        expected_outputs = 2 * FFT_SIZE;
 
 
         // ----------------------------------------------------
@@ -168,7 +168,7 @@ class fft_main_test extends fft_base_test;
             "RANDOM": begin
 
                 random_seq =
-                    fft_sequence #(8,16,19)::type_id::create(
+                    fft_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "random_seq"
                     );
 
@@ -186,7 +186,7 @@ class fft_main_test extends fft_base_test;
             "IMPULSE": begin
 
                 directed_seq =
-                    fft_directed_sequence #(8,16,19)::type_id::create(
+                    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "directed_seq"
                     );
 
@@ -207,7 +207,7 @@ class fft_main_test extends fft_base_test;
             "DC": begin
 
                 directed_seq =
-                    fft_directed_sequence #(8,16,19)::type_id::create(
+                    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "directed_seq"
                     );
 
@@ -228,7 +228,7 @@ class fft_main_test extends fft_base_test;
             "SINGLE_TONE": begin
 
                 directed_seq =
-                    fft_directed_sequence #(8,16,19)::type_id::create(
+                    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "directed_seq"
                     );
 
@@ -249,7 +249,7 @@ class fft_main_test extends fft_base_test;
             "COMPLEX_TONE": begin
 
                 directed_seq =
-                    fft_directed_sequence #(8,16,19)::type_id::create(
+                    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "directed_seq"
                     );
 
@@ -270,7 +270,7 @@ class fft_main_test extends fft_base_test;
             "ZERO": begin
 
                 directed_seq =
-                    fft_directed_sequence #(8,16,19)::type_id::create(
+                    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "directed_seq"
                     );
 
@@ -291,7 +291,7 @@ class fft_main_test extends fft_base_test;
             "BACKPRESSURE": begin
 
                 random_seq =
-                    fft_sequence #(8,16,19)::type_id::create(
+                    fft_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "random_seq"
                     );
 
@@ -309,10 +309,10 @@ class fft_main_test extends fft_base_test;
             "MULTI_FRAME": begin
 
                 expected_frames  = 4;
-                expected_outputs = 32;
+                expected_outputs = 4 * FFT_SIZE;
 
                 directed_seq =
-                    fft_directed_sequence #(8,16,19)::type_id::create(
+                    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "directed_seq"
                     );
 
@@ -399,7 +399,7 @@ class fft_main_test extends fft_base_test;
                 // STEP 5: Send one fresh DC frame
 
                 recovery_seq =
-                    fft_directed_sequence #(8,16,19)::type_id::create(
+                    fft_directed_sequence #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
                         "recovery_seq"
                     );
 

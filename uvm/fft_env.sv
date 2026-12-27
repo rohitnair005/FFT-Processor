@@ -13,17 +13,17 @@ class fft_env extends uvm_env;
     fft_output_agent fft_o_agt;
 
     // Scoreboard
-    fft_scoreboard #(8,16,19,8) fft_scbd;
+    fft_scoreboard #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH, TOLERANCE) fft_scbd;
 
     // Drivers
     fft_ready_driver fft_rdy_drvr;
     fft_reset_driver fft_rst_drvr;
 
     // Monitors
-    fft_protocol_monitor #(16,19) fft_p_mtr;
+    fft_protocol_monitor #(DATA_WIDTH, OUTPUT_WIDTH) fft_p_mtr;
 
     // Functional coverage
-    fft_coverage #(8,16,19) fft_cov;
+    fft_coverage #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH) fft_cov;
 
 
     // ------------------------------------------------
@@ -57,7 +57,7 @@ class fft_env extends uvm_env;
         );
 
         // Scoreboard
-        fft_scbd = fft_scoreboard #(8,16,19,8)::type_id::create(
+        fft_scbd = fft_scoreboard #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH, TOLERANCE)::type_id::create(
             "fft_scoreboard", this
         );
 
@@ -72,12 +72,12 @@ class fft_env extends uvm_env;
         );
 
         // Protocol monitor
-        fft_p_mtr = fft_protocol_monitor #(16,19)::type_id::create(
+        fft_p_mtr = fft_protocol_monitor #(DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
             "fft_protocol_monitor", this
         );
 
         // Coverage
-        fft_cov = fft_coverage #(8,16,19)::type_id::create(
+        fft_cov = fft_coverage #(FFT_SIZE, DATA_WIDTH, OUTPUT_WIDTH)::type_id::create(
             "fft_coverage", this
         );
 

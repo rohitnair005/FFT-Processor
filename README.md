@@ -115,11 +115,9 @@ The following scenarios are included in the verification suite:
 
 ## Simulation Environment
 
-The simulations were conducted using **EDA Playground** with **Cadence Xcelium 25.03-s001** and UVM.
+The simulations were conducted using **EDA Playground** ([`https://edaplayground.com/x/Wpnu`](https://edaplayground.com/x/Wpnu)) with **Cadence Xcelium 25.03-s001** and UVM 1.2.
 
-The RTL and verification sources are compiled and executed through the EDA Playground environment.
-
-The project does not currently include a separate local simulation-script flow. The `results/` directory contains the collected simulation summaries and coverage information.
+All testbench size, width, guard-bit, and tolerance parameters are single-sourced from `uvm/fft_params_pkg.sv`. The `results/` directory contains the collected simulation summaries and coverage information.
 
 ## Results
 
@@ -127,15 +125,20 @@ Simulation results are organized by FFT configuration under the `results/` direc
 
 ### FFT-8
 
-The FFT-8 result set contains the archived results for the verification scenarios, including simulation summaries, a test summary CSV and coverage information.
+The FFT-8 result set contains the archived results for the verification scenarios (`FFT_SIZE = 8`, 3 stages, 16-bit input, 19-bit output), including simulation summaries, a test summary CSV, and coverage information.
 
 ### FFT-16
 
-The FFT-16 result set contains the corresponding archived scenario summaries and coverage information.
+The FFT-16 regression (`FFT_SIZE = 16`, `NUM_STAGES = 4`, `DATA_WIDTH = 16`, `GUARD_BITS = 1`, `OUTPUT_WIDTH = 21`, `TOLERANCE = 16`) passed **14/14 runs** in Cadence Xcelium 25.03-s001 with **0 UVM warnings, 0 UVM errors, 0 UVM fatals, and 0 SVA errors**:
 
-**Configuration verification note:** The archived FFT-16 logs report 8 output samples per completed frame. Since a 16-point FFT should produce 16 output samples per frame, the elaborated FFT configuration and frame-length setting should be confirmed before treating these logs as conclusive 16-point FFT verification evidence.
+- All 9 scenarios at default seed (`1`): 16 output samples per completed frame (32 total for 2-frame tests, 64 for `MULTI_FRAME`, 16 for `RESET_INIT`).
+- Additional random-seed stress tests: `RANDOM` with `-svseed 2`, `3`, `42`, `123` and `BACKPRESSURE` with `-svseed 42` (max error across all 14 runs: **11 LSBs**, well within `TOLERANCE = 16`).
 
-Refer to the individual result folders for the detailed test summaries.
+**Root causes resolved in this update:**
+1. **Testbench configuration mismatch:** Previously, `testbench.sv` and several UVM files hardcoded `FFT_SIZE = 8` / `OUTPUT_WIDTH = 19`, causing the archived FFT-16 logs to output only 8 samples per frame. Parameters are now single-sourced in `uvm/fft_params_pkg.sv`.
+2. **Stage-0 complex-rotation saturation bug:** Stress-testing at `FFT_SIZE = 16` with `-svseed 42` uncovered a 1,473-LSB clipping error when `a - b` near a 45° corner rotated by $W_{16}^5$ and exceeded 17-bit signed range. Adding `GUARD_BITS = 1` in `rtl/fft_processor.v` (`OUTPUT_WIDTH = DATA_WIDTH + NUM_STAGES + GUARD_BITS = 21`) eliminated clipping across all 14 runs (reducing `-svseed 42` max error from `1,473` LSBs to `7` LSBs).
+
+Refer to [`results/fft16/README.md`](results/fft16/README.md) and [`docs/verification_results.md`](docs/verification_results.md) for full details.
 
 ## Tools and Technologies
 

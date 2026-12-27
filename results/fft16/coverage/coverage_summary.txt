@@ -1,23 +1,17 @@
-FFT-16 Functional Coverage Summary (individual test runs)
-=========================================================
+FFT-16 Functional Coverage Summary
+==================================
 
-Coverage values below are copied from each uploaded run's printed report.
-They are per-run values; they are NOT a merged or cumulative coverage result.
+Notice (2026-12-27):
+The previously archived coverage percentages (from 2026-11-28) were recorded
+from a misconfigured run that elaborated FFT_SIZE = 8 / OUTPUT_WIDTH = 19
+(8 output samples per completed frame). Those obsolete percentages have been
+removed rather than misattributed to FFT-16.
 
-Test,Input Data,Frame,Output Data,Protocol,Scenario
-RANDOM, 32.00%, 83.33%, 32.00%, 87.50%, 11.11%
-IMPULSE, 22.67%, 83.33%, 14.67%, 87.50%, 11.11%
-DC, 22.67%, 83.33%, 22.67%, 87.50%, 11.11%
-SINGLE_TONE, 30.67%, 83.33%, 37.33%, 87.50%, 11.11%
-COMPLEX_TONE, 52.00%, 83.33%, 22.67%, 87.50%, 11.11%
-ZERO, 14.67%, 83.33%, 14.67%, 87.50%, 11.11%
-BACKPRESSURE, 32.00%, 83.33%, 32.00%, 87.50%, 11.11%
-MULTI_FRAME, 22.67%, 83.33%, 22.67%, 87.50%, 11.11%
-RESET_INIT, 45.33%, 83.33%, 22.67%, 87.50%, 11.11%
+The 2026-12-27 verified 16-point regression (FFT_SIZE = 16, GUARD_BITS = 1,
+OUTPUT_WIDTH = 21, TOLERANCE = 16; 14/14 runs passing with 0 UVM warnings,
+0 UVM errors, and 0 UVM fatals in Cadence Xcelium 25.03-s001) did not export
+merged covergroup percentages into this file.
 
-Interpretation:
-- Scenario coverage is 11.11% in each run because each test samples one scenario bin.
-- The printed protocol coverage is 87.50% in these individual runs.
-- Do not average these percentages to claim aggregate coverage. Use Xcelium coverage-database merge/report flow for a true merged result.
-- Xcelium warns that per-instance covergroup coverage is not dumped because per_instance is set to 0.
-- The original uploaded transcripts remain the source evidence; the files in simulation_logs are curated summaries.
+To generate merged FFT-16 functional coverage, run the Xcelium coverage
+database merge/report flow across all nine scenarios on:
+https://edaplayground.com/x/Wpnu

@@ -2,9 +2,9 @@
 `define FFT_REFERENCE_MODEL_SV
 
 class fft_reference_model #(
-    parameter int FFT_SIZE = 16,
-    parameter int DATA_WIDTH = 16,
-    parameter int OUTPUT_WIDTH = DATA_WIDTH + $clog2(FFT_SIZE)
+    parameter int FFT_SIZE     = fft_params_pkg::FFT_SIZE,
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH
 );
 
     localparam int INDEX_WIDTH = $clog2(FFT_SIZE);

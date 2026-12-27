@@ -1,26 +1,32 @@
 Test: RESET_INIT
-Result: PASS (UVM report summary: 0 warnings, 0 errors, 0 fatals)
+Result: PASS (UVM report summary: 0 warnings, 0 errors, 0 fatals; 0 SVA/FRAME_ERROR)
 Description: Reset during incomplete frame, reinitialization, and recovery frame
 
-Scoreboard:
+Configuration (single-sourced from uvm/fft_params_pkg.sv):
+- FFT_SIZE: 16
+- NUM_STAGES: 4
+- DATA_WIDTH: 16
+- TWIDDLE_WIDTH: 16
+- GUARD_BITS: 1
+- OUTPUT_WIDTH: 21
+- TOLERANCE: 16
+
+Scoreboard (seed 1):
+- Total input samples: 34
 - Completed input frames: 1
 - Completed output frames: 1
-- Completed output samples: 8
-- Observed outputs per completed frame: 8.0
+- Completed output samples: 16
+- Observed outputs per completed frame: 16.0
+- Reset count: 2
+- FFT_MATCH / FFT_MISMATCH: 16 / 0
+- Max |Err| (Re, Im): (0, 0)
 
-UVM report counts:
-- INFO: 80
+UVM report counts (seed 1):
+- INFO: 128
 - WARNING: 0
 - ERROR: 0
 - FATAL: 0
 
-Coverage summary (per this individual run):
-- Input data: 45.33%
-- Frame: 83.33%
-- Output data: 22.67%
-- Protocol: 87.50%
-- Scenario: 11.11%
-
 Provenance:
-Curated from the uploaded Cadence Xcelium transcript for RESET_INIT.
-This file is a concise result summary, not the original raw simulator transcript.
+Curated from the 2026-12-27 Cadence Xcelium 25.03-s001 run on EDA Playground
+(https://edaplayground.com/x/Wpnu).

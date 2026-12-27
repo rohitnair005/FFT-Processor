@@ -1,8 +1,8 @@
 `timescale 1ns / 1ps
 
 interface fft_if #(
-    parameter DATA_WIDTH   = 16,
-    parameter OUTPUT_WIDTH = 19
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH
 );
 
     logic clk;

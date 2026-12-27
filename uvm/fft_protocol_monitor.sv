@@ -5,8 +5,8 @@
 `include "uvm_macros.svh"
 
 class fft_protocol_monitor #(
-    parameter int DATA_WIDTH = 16,
-    parameter int OUTPUT_WIDTH = DATA_WIDTH + $clog2(8)
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH
 ) extends uvm_component;
 
     `uvm_component_param_utils(

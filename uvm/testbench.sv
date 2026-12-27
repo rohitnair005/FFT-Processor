@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 
 `include "uvm_macros.svh"
+`include "fft_params_pkg.sv"
 `include "fft_if.sv"
 `include "fft_pkg.sv"
 
@@ -8,14 +9,15 @@ module testbench;
 
     import uvm_pkg::*;
     import fft_pkg::*;
+    import fft_params_pkg::*;
 
     // ------------------------------------------------
     // Interface
     // ------------------------------------------------
 
     fft_if #(
-        .DATA_WIDTH(16),
-        .OUTPUT_WIDTH(19)
+        .DATA_WIDTH(DATA_WIDTH),
+        .OUTPUT_WIDTH(OUTPUT_WIDTH)
     ) intf();
 
     // ------------------------------------------------
@@ -23,10 +25,11 @@ module testbench;
     // ------------------------------------------------
 
     fft_processor #(
-        .FFT_SIZE(8),
-        .DATA_WIDTH(16),
-        .TWIDDLE_WIDTH(16),
-        .OUTPUT_WIDTH(19)
+        .FFT_SIZE(FFT_SIZE),
+        .DATA_WIDTH(DATA_WIDTH),
+        .TWIDDLE_WIDTH(TWIDDLE_WIDTH),
+        .GUARD_BITS(GUARD_BITS),
+        .OUTPUT_WIDTH(OUTPUT_WIDTH)
     ) dut (
         .clk            (intf.clk),
         .reset_n        (intf.reset_n),
@@ -103,7 +106,7 @@ module testbench;
     initial begin
 
         // Set virtual interface immediately at time 0
-        uvm_config_db #(virtual fft_if #(16,19))::set(
+        uvm_config_db #(virtual fft_if #(DATA_WIDTH, OUTPUT_WIDTH))::set(
             null,
             "*",
             "vif",

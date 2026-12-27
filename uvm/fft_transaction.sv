@@ -4,8 +4,8 @@
 `include "uvm_macros.svh"
 
 class fft_transaction #(
-    parameter DATA_WIDTH = 16,
-    parameter OUTPUT_WIDTH = 19
+    parameter int DATA_WIDTH   = fft_params_pkg::DATA_WIDTH,
+    parameter int OUTPUT_WIDTH = fft_params_pkg::OUTPUT_WIDTH
 ) extends uvm_sequence_item;
 
     `uvm_object_param_utils(fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH))

@@ -7,9 +7,9 @@ class fft_output_monitor extends uvm_monitor;
 
     `uvm_component_utils(fft_output_monitor)
 
-    typedef fft_transaction #(16,19) transaction_t;
+    typedef fft_transaction #(DATA_WIDTH, OUTPUT_WIDTH) transaction_t;
 
-    virtual fft_if #(16,19) vif;
+    virtual fft_if #(DATA_WIDTH, OUTPUT_WIDTH) vif;
 
     transaction_t fft_o_mtr_tx;
 
@@ -23,7 +23,7 @@ class fft_output_monitor extends uvm_monitor;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 
-        if (!uvm_config_db #(virtual fft_if #(16,19))::get(this, "", "vif", vif))
+        if (!uvm_config_db #(virtual fft_if #(DATA_WIDTH, OUTPUT_WIDTH))::get(this, "", "vif", vif))
             `uvm_fatal("MON_NO_VIF", "Could not retrieve virtual interface")
 
     endfunction
